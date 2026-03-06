@@ -97,7 +97,7 @@ export default function Hero({ isVisible = true }: HeroProps) {
             />
 
             {/* Darker blend for the fixed image */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0d0b08]/40 via-[#0d0b08]/60 to-[#0d0b08] z-[1]" />
+            {/* <div className="absolute inset-0 bg-gradient-to-b from-[#0d0b08]/40 via-[#0d0b08]/50 to-[#0d0b08] z-[1] opacity-100" /> */}
 
             {/* Amber Lamp Glow */}
             <div className="lamp-glow absolute top-[-5%] left-[-8%] w-[55vw] h-[55vh] bg-[radial-gradient(ellipse,_rgba(200,100,10,0.18)_0%,_transparent_70%)] z-[2] pointer-events-none animate-[flickerGlow_4s_ease-in-out_infinite_alternate]" />
