@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --blood: #8b0000;
+  --amber: #c8860a;
+  --paper: #d4b483;
+  --ink: #1a1005;
+  --smoke: #2a2018;
+  --fog: rgba(200, 160, 80, 0.06);
+  --background: #0d0b08;
+  --foreground: #d4b483;
 }
 
 @theme inline {
+  --color-blood: var(--blood);
+  --color-amber: var(--amber);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-smoke: var(--smoke);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-playfair: var(--font-playfair);
+  --font-special-elite: var(--font-special-elite);
+  --font-courier: var(--font-courier-prime);
+  --font-bebas: var(--font-bebas-neue);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-courier), monospace;
+  overflow-x: hidden;
+  cursor: crosshair;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── GRAIN OVERLAY ─── */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  animation: grainShift 0.4s steps(1) infinite;
+}
+
+@keyframes grainShift {
+  0% {
+    background-position: 0 0;
+  }
+
+  20% {
+    background-position: -30px 15px;
+  }
+
+  40% {
+    background-position: 15px -20px;
+  }
+
+  60% {
+    background-position: -20px 30px;
+  }
+
+  80% {
+    background-position: 25px -10px;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* ─── VIGNETTE ─── */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8999;
+  background: radial-gradient(ellipse at center,
+      transparent 40%,
+      rgba(0, 0, 0, 0.55) 80%,
+      rgba(0, 0, 0, 0.88) 100%);
+}
+
+/* ─── CUSTOM SCROLLBAR ─── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* Blinking Cursor Animation */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Hero Title Glitch Styles if needed */
+.text-shadow-glow {
+  text-shadow: 0 0 30px rgba(139, 0, 0, 0.6);
 }
